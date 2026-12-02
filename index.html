@@ -37,7 +37,7 @@ function layout(block){
    wordSeed=(Math.imul(wordSeed,1664525)+1013904223)>>>0;
    const word=document.createElement('span');
    word.style.position='relative';
-   word.style.top=((wordSeed/4294967296-.5)*2).toFixed(2)+'px';
+   word.style.top=((wordSeed/4294967296-.5)*8).toFixed(2)+'px';
    word.textContent=token;
    line.append(word)
   }
