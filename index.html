@@ -28,10 +28,20 @@ function layout(block){
  for(let i=0;i<text.length;i++)seed=Math.imul(seed^text.charCodeAt(i),16777619);
  function jitter(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296-.5}
  const fragment=document.createDocumentFragment();
+ let wordSeed=seed;
  function row(value){
   const line=document.createElement('div');line.className='ink-line';
   line.style.transform='translate('+(jitter()*3.4)+'px,'+(jitter()*1.8)+'px) rotate('+(jitter()*.24)+'deg)';
-  line.textContent=value||'\u200b';fragment.append(line)
+  for(const token of (value||'\u200b').match(/\s+|\S+/gu)){
+   if(token==='\u200b'||/^\s/u.test(token)){line.append(token);continue}
+   wordSeed=(Math.imul(wordSeed,1664525)+1013904223)>>>0;
+   const word=document.createElement('span');
+   word.style.position='relative';
+   word.style.top=((wordSeed/4294967296-.5)*2).toFixed(2)+'px';
+   word.textContent=token;
+   line.append(word)
+  }
+  fragment.append(line)
  }
  for(const paragraph of text.split(/\r?\n/)){
   let current='';
